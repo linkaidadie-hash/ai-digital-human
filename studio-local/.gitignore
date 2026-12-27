@@ -1,0 +1,8 @@
+Studio/ffmpeg.exe
+Studio/mask/
+**/__pycache__/
+*.mp4
+*.wav
+*.webm
+.env
+

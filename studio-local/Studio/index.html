@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><link rel="icon" href="data:,"><title>片场 · 本地口播工作台</title><link rel=stylesheet href="style.css">
+<header><b><i>◩</i> 片场</b><span>口播工作台　 /　 本地项目</span><div></div><small id=status>● 本机运行</small><button id=save>保存模板</button><button id=load>套用模板</button><button class=hot id=out>导出 MP4 ↗</button></header>
+<main><aside><h2>素材库</h2><label class=drop>＋　导入商家视频或图片<input id=bg type=file accept="video/*,image/*" multiple></label><div id=list></div><label><input type=checkbox id=mix> 多素材按顺序等时混剪</label>
+<h3>出镜人物</h3><label class=drop>＋　导入真人视频 / PNG<input id=fg type=file accept="video/*,image/*"></label><p id=who>示例 · 插画讲解员</p>
+<div class=row><button id=store>存入人物库</button><button id=remove>移除收藏</button></div><select id=library><option value="">本机人物库</option></select><select id=key><option value=off>保留原背景 / 已透明</option><option value=ai>智能人像抠图 · 实验</option><option value=green>去绿幕</option><option value=hide>隐藏人物</option></select>
+<h3>人物大小 <output id=percent></output></h3><input type=range min=10 max=100 id=size value=44><div class=row><button id=left>靠左</button><button id=center>居中</button><button id=right>靠右</button></div>
+<p>拖动预览中的人物调整位置。点击素材切换背景。混剪时请用独立配音或人物原声。批量导出时每份素材生成一条。</p><button id=batch>批量导出</button> <button id=reset>恢复示例</button>
+</aside>
+<section><nav>预览 <span>9 : 16　 /　 1080 × 1920</span><button id=full>全屏预览 ⛶</button></nav>
+<div class=stage><canvas id=cv width=1080 height=1920></canvas></div>
+<footer><div class=row><button class=hot id=play>▶　播放</button><input type=range id=seek value=0 step=.01 min=0 max=10><code id=clock>0 / 10 s</code></div>
+<div id=tracks><div>画面<span id=bname>湖畔日落</span></div><div>声音<span id=aname>未配音</span></div></div></footer></section>
+<aside><h2>口播设置</h2><h3>画面标题</h3><input id=title value="去湖边，等一场日落" maxlength=36>
+<h3>口播文案</h3><textarea id=script rows=5 maxlength=600>周末想找个地方放松一下？沿着湖边慢慢走，等夕阳落到山的另一边。记得带上相机，留住这一刻。</textarea>
+<div class=row><button id=tts class=hot>生成中文配音</button><label class=btn>导入音频<input type=file id=aud accept="audio/*"></label></div>
+<p><button id=sync>真人对口型 · 需 MuseTalk</button></p><h3>声音来源</h3><select id=source><option value=none>静音</option><option value=audio>生成 / 导入的配音</option><option value=person>真人视频原声</option><option value=scene>商家视频原声</option></select>
+<p>真人保留原动作和嘴型。系统配音不改真人嘴型，建议使用已对口型视频与原声。</p>
+<h3>时长（秒）</h3><input id=dur type=number min=1 max=180 step=.1 value=10><p>短素材循环播放，超出时长的部分会截断。</p>
+<label><input id=sub type=checkbox checked> 按文案分句显示字幕</label><br><label><input id=mark type=checkbox checked> 显示 AI 制作标识</label>
+<details><summary>直播辅助 · 需 LiveTalking</summary><p>仅向本机已配置的虚拟摄像头会话 0 发送文案，请先确认输出未连接公开直播。</p><button id=live>本机试读文案</button></details><h3>成片下载</h3><div id=files>导出后在这里保存到电脑</div><p id=note>素材仅在本机处理。关闭页面前请下载成片。</p>
+</aside></main><script src="mask/selfie_segmentation.js"></script><script src="app.js"></script></html>
